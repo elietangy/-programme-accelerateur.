@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Module Vidéo - L'IA Pratique pour Tous</title>
+<title>Module Vidéo - Web3 & Minage Academy</title>
 <style>
   :root { --bg:#f4f7f6; --card:#fff; --txt:#1a202c; --muted:#718096; --brand:#2563eb; --ok:#2f9e5b; --bad:#d9433b; --warn:#b7791f; --line:#e2e8f0; }
   * { box-sizing:border-box; }
@@ -60,7 +60,7 @@
 <div class="wrap">
   <div class="top"><a href="posts.html">← Mes posts du jour</a></div>
   <h1>🎬 Module vidéo</h1>
-  <p class="sub">« Le Miracle du Téléphone » · L'IA Pratique pour Tous</p>
+  <p class="sub">« Comprendre avant de se faire piéger » · Web3 & Minage Academy</p>
   <div class="banner">🔒 <b>Cette page ne publie rien.</b> Les sections 1 à 5 préparent le script, le storyboard, les prompts et les textes, sans aucun coût. Seule la section 6 peut lancer une génération, après ta confirmation.</div>
 
   <!-- 1. Formulaire -->
@@ -122,7 +122,7 @@ const S = STRATEGIE;
 const $ = id => document.getElementById(id);
 const KEY = "video-module-v1";
 const PLATS = ["TikTok", "Statut WhatsApp", "YouTube Shorts", "Page Facebook"];
-const SEGS = ["Accroche", "Démonstration", "Présentation", "Appel à l'action"];
+const SEGS = ["Accroche", "Explication", "Présentation", "Appel à l'action"];
 
 // ---------- Réglages mémorisés (dans ce navigateur) ----------
 let st = { hook: "A", cta: "1", dur: "20", plat: "TikTok", prix: "", modes: { 0: "ia", 1: "reel", 2: "ia", 3: "reel" } };
@@ -130,48 +130,48 @@ try { Object.assign(st, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
 
 // ---------- Contenu par segment ----------
-const HOOK_SCREEN = { A: S.hooks[0].texte, B: S.hooks[1].texte, C: S.hooks[2].texte, D: "« Rédige une demande de congé. »" };
-const HOOK_VOICE = { A: S.hooks[0].texte, B: S.hooks[1].texte, C: S.hooks[2].texte, D: "(La personne dicte à son téléphone) « Rédige une demande de congé. »" };
+const HOOK_SCREEN = { A: S.hooks[0].texte, B: S.hooks[1].texte, C: S.hooks[2].texte, D: S.hooks[3].texte };
+const HOOK_VOICE = HOOK_SCREEN;
 const HOOK_BEATS = {
-  A: ["Un bureau encombré de papiers, des mains qui écrivent lentement", "Gros plan sur une feuille qui se remplit à peine", "Le texte du hook apparaît à l'écran"],
-  B: ["Un téléphone posé sur une table", "L'écran du téléphone s'allume", "Le texte du hook apparaît à l'écran"],
-  C: ["Un chronomètre démarre", "Le chronomètre avance", "Un document terminé s'affiche sur le téléphone"],
-  D: ["Une personne parle à son téléphone", "Elle dit : « Rédige une demande de congé. »", "Le texte commence à apparaître"]
+  A: ["Une personne perplexe devant son téléphone", "Gros plan sur son visage qui cherche à comprendre", "Le texte du hook apparaît à l'écran"],
+  B: ["Un ordinateur portable posé sur une table", "L'écran s'allume doucement", "Le texte du hook apparaît à l'écran"],
+  C: ["Une loupe passe devant un écran de téléphone", "Une icône d'avertissement apparaît", "Le texte du hook apparaît à l'écran"],
+  D: ["Une personne parle face caméra, l'air curieux", "Elle pose la question avec un petit geste de la main", "Le texte du hook apparaît à l'écran"]
 };
 const BEATS = {
-  1: ["Écran réel du téléphone : ouvrir l'application d'IA", "Appuyer sur le micro ou taper la demande", "Dicter ou taper : « Rédige une demande de congé. »", "Le texte apparaît (accélère l'attente si besoin)", "Zoom sur le résultat prêt"],
-  2: ["Fond bleu et orange, le nom « L'IA Pratique pour Tous » apparaît", "La date et le lieu apparaissent", "« 40 places seulement » apparaît"],
-  3: ["Le texte d'appel à l'action apparaît", "Une icône de message pulse pour inviter à réserver"]
+  1: ["Écran réel de TON téléphone ou ordinateur : ouvrir la page de la formation", "Faire défiler la page lentement", "Montrer une partie interactive de la formation", "Zoom sur un passage lisible", "Retour sur le titre de la formation"],
+  2: ["Fond bleu nuit et doré, le nom « Web3 & Minage Academy » apparaît", "« Formation gratuite · grands débutants » apparaît", "« En ligne » apparaît"],
+  3: ["Le texte d'appel à l'action apparaît", "Une icône de message pulse pour inviter à cliquer sur le lien"]
 };
-const CTA_SCREEN = { "1": "Clique sur le lien dans ma bio", "2": "Réserve avant le 27 octobre · lien en bio", "3": "40 places · 31 octobre · lien en bio" };
+const CTA_SCREEN = { "1": "Clique sur le lien dans ma bio", "2": "Gratuit · débutants · lien en bio", "3": "Communauté WhatsApp · lien en bio" };
 const VOICE = {
-  1: "Je demande à l'IA de rédiger une demande de congé… et le texte est prêt.",
-  2: "L'IA Pratique pour Tous : samedi 31 octobre, à Porto-Novo, 40 places seulement.",
+  1: "Le minage de Bitcoin, c'est des ordinateurs qui vérifient des transactions et sécurisent le réseau. Ici, tu l'apprends pas à pas.",
+  2: "Web3 & Minage Academy : une formation interactive, 100 % gratuite, pour les grands débutants.",
   3: () => S.cta.find(c => c.id === st.cta).texte
 };
 const SCREEN = {
-  1: "Sur un simple téléphone",
-  2: "L'IA Pratique pour Tous\nSamedi 31 octobre · ONG ADIL, Porto-Novo\n40 places seulement",
+  1: "Le minage de Bitcoin, expliqué simplement",
+  2: "Web3 & Minage Academy\nFormation gratuite · grands débutants\nEn ligne",
   3: () => CTA_SCREEN[st.cta]
 };
 
 // Prompts Higgsfield (en anglais : les modèles vidéo comprennent généralement mieux ; à confirmer dans la documentation)
-const NOTEXT = " No text, no subtitles, no watermark, no logos.";
+const NOTEXT = " No text, no subtitles, no watermark, no logos, no readable charts or numbers.";
 const PROMPT_IA = {
   0: h => ({
-    A: "Vertical 9:16 video, close-up of a cluttered office desk with piles of papers and a person's hands writing slowly with a pen, tired atmosphere, warm natural light, handheld camera, realistic.",
-    B: "Vertical 9:16 video, a smartphone lying on a wooden table, the screen lights up, soft light, the camera slowly pushes in, curious mood, realistic, screen content blurred and unreadable.",
-    C: "Vertical 9:16 video, a bright clean background with a digital stopwatch counting up quickly, then a finished document appearing on a smartphone, fast dynamic cut, realistic.",
-    D: "Vertical 9:16 video, a person from Benin speaking into a smartphone held in front of their mouth, friendly expression, bright shop or home setting, realistic, medium close-up."
+    A: "Vertical 9:16 video, close-up of a person looking puzzled at a smartphone, dim indoor light, handheld camera, realistic, screen content blurred and unreadable.",
+    B: "Vertical 9:16 video, a laptop lying on a wooden table, the screen lights up softly, the camera slowly pushes in, curious mood, realistic, screen content blurred and unreadable.",
+    C: "Vertical 9:16 video, a magnifying glass slowly moving over a smartphone screen, a generic red warning icon (not a brand logo) appears, serious but calm mood, realistic.",
+    D: "Vertical 9:16 video, a person speaking to the camera with a curious friendly expression, bright simple background, medium close-up, realistic."
   }[h] + NOTEXT),
-  1: () => "Vertical 9:16 video, over-the-shoulder shot of a person holding a smartphone while text appears on the screen line by line, screen text blurred and unreadable, bright indoor light, realistic." + NOTEXT,
-  2: () => "Vertical 9:16 video, smooth abstract motion background in blue and orange gradients with soft moving shapes, a large empty space in the center for text added later, clean modern look." + NOTEXT,
-  3: () => "Vertical 9:16 video, the same blue and orange gradient background, a generic green speech-bubble icon (not a brand logo) gently pulsing in the center, clean modern look." + NOTEXT
+  1: () => "Vertical 9:16 video, over-the-shoulder shot of a person scrolling through an interactive lesson on a laptop, screen content blurred and unreadable, bright indoor light, realistic." + NOTEXT,
+  2: () => "Vertical 9:16 video, smooth abstract motion background in deep blue and gold gradients with soft moving shapes, a large empty space in the center for text added later, clean modern look." + NOTEXT,
+  3: () => "Vertical 9:16 video, the same deep blue and gold gradient background, a generic green speech-bubble icon (not a brand logo) gently pulsing in the center, clean modern look." + NOTEXT
 };
 const TOURNAGE = {
   0: h => "Filme-toi ou filme la scène toi-même : " + HOOK_BEATS[h].join(" → ") + ". Vertical 9:16, lumière naturelle.",
-  1: () => "Enregistre l'écran de TON téléphone, en vrai : ouvre l'IA, dicte ou tape « Rédige une demande de congé. » et montre le résultat réel. Aucune scène inventée.",
-  2: () => "Ajoute le texte sur un fond uni bleu et orange avec ton application de montage (CapCut par exemple).",
+  1: () => "Enregistre l'écran de TON téléphone ou ordinateur, en vrai : ouvre la page de la formation et montre-la telle qu'elle est. Aucune scène inventée, aucun solde, aucun gain, aucune courbe de prix.",
+  2: () => "Ajoute le texte sur un fond uni bleu nuit et doré avec ton application de montage (CapCut par exemple).",
   3: () => "Ajoute le texte d'appel à l'action et l'icône dans ton application de montage."
 };
 
@@ -207,14 +207,14 @@ const scriptText = h => scriptRows(h).map(r => "Seconde " + r.sec + " (" + r.seg
 
 // ---------- Textes d'accompagnement ----------
 const LINK = S.reservation.lienReservation;
-const HOOK_LINE = { A: S.hooks[0].texte, B: S.hooks[1].texte, C: S.hooks[2].texte, D: "Tu dictes « Rédige une demande de congé. » et le texte apparaît tout de suite." };
+const HOOK_LINE = { A: S.hooks[0].texte, B: S.hooks[1].texte, C: S.hooks[2].texte, D: S.hooks[3].texte };
 function caption(plat, h) {
   const p = S.produit;
-  const court = p.nom + " · " + p.date + " · " + p.lieu + " · " + p.places + " places";
-  if (plat === "TikTok") return HOOK_LINE[h] + "\n\n" + court + "\n👉 Clique sur le lien dans ma bio pour tout comprendre et rejoindre le groupe WhatsApp.\n\n#IA #IntelligenceArtificielle #Bénin #PortoNovo #FormationIA";
-  if (plat === "Statut WhatsApp") return "📱 " + p.nom + "\n" + p.date + " · " + p.lieu + " · " + p.places + " places\n👉 Clique pour tout comprendre et rejoindre le groupe WhatsApp : " + LINK;
-  if (plat === "YouTube Shorts") return "TITRE : L'IA sur ton téléphone, expliquée simplement | Porto-Novo\n\nDESCRIPTION :\n" + HOOK_LINE[h] + "\n\n" + court + "\n👉 Tout comprendre et rejoindre le groupe WhatsApp : " + LINK + "\n\n#Shorts #IA #Bénin #PortoNovo";
-  return "🎬 " + HOOK_LINE[h] + "\n\n" + court + "\n👉 Clique pour tout comprendre et rejoindre le groupe WhatsApp : " + LINK + "\n\n(Texte à publier par toi-même sur ta Page ou ton profil, après avoir vu l'aperçu.)";
+  const court = p.nom + " · formation " + (p.prix === "Gratuit" ? "gratuite" : p.prix) + " · " + p.lieu.toLowerCase();
+  if (plat === "TikTok") return HOOK_LINE[h] + "\n\n" + court + "\n👉 Clique sur le lien dans ma bio pour commencer la formation et rejoindre la communauté WhatsApp.\n\n#Web3 #Bitcoin #Minage #Crypto #Débutants";
+  if (plat === "Statut WhatsApp") return "📱 " + p.nom + "\nFormation gratuite pour grands débutants\n👉 Clique pour commencer et rejoindre la communauté WhatsApp : " + LINK;
+  if (plat === "YouTube Shorts") return "TITRE : Le minage de Bitcoin expliqué simplement | Formation gratuite\n\nDESCRIPTION :\n" + HOOK_LINE[h] + "\n\n" + court + "\n👉 Commencer et rejoindre la communauté WhatsApp : " + LINK + "\n\n#Shorts #Web3 #Bitcoin #Minage";
+  return "🎬 " + HOOK_LINE[h] + "\n\n" + court + "\n👉 Clique pour commencer et rejoindre la communauté WhatsApp : " + LINK + "\n\n(Texte à publier par toi-même sur ta Page ou ton profil, après avoir vu l'aperçu.)";
 }
 
 // ---------- Contrôle des règles ----------
@@ -231,11 +231,11 @@ function checks(ids) {
   const m2 = findAny(t, c.promessesDeGain);
   res.push(m2.length ? ["bad", "Promesse de gain possible : " + m2.join(", ")] : ["ok", "Aucune promesse de gain d'argent."]);
   const m3 = findAny(t, c.adresseSuspecte);
-  res.push(m3.length ? ["bad", "Adresse possible (à retirer) : " + m3.join(", ")] : ["ok", "Seul « ONG ADIL, Porto-Novo » est cité comme lieu."]);
+  res.push(m3.length ? ["bad", "Adresse possible (à retirer) : " + m3.join(", ")] : ["ok", "Aucune adresse : la formation est en ligne."]);
   const m4 = findAny(t, c.ancienCTA || []);
   res.push(m4.length ? ["bad", "Ancien appel à l'action (numéro ou « OUI + nom ») : " + m4.join(", ") + ". Tout doit renvoyer vers le lien."] : ["ok", "Tout renvoie vers ton lien (lien dans la bio pour les vidéos), sans numéro."]);
-  res.push(S.reservation.lienReservation ? ["ok", "Lien de réservation renseigné."] : ["bad", "Lien de réservation manquant."]);
-  if (ids.some(h => h === "B" || h === "C")) res.push(["warn", "Les hooks B et C annoncent « 10 secondes » : le chrono doit être réel, sinon retire cette promesse."]);
+  res.push(S.reservation.lienReservation ? ["ok", "Lien de la formation renseigné."] : ["bad", "Lien de la formation manquant."]);
+  res.push(["warn", "Sujet crypto : aucun conseil d'investissement, et ne montre jamais de solde, de gains ni de courbe de prix comme preuve."]);
   const faceMode = [0, 1, 2, 3].some(i => st.modes[i] === "reel");
   if (faceMode) res.push(["warn", "Segments « je filme moi-même » : le visage de Kouagou n'est utilisé que si tu fournis toi-même les images."]);
   const maxJ = S.limites.maxVideosParJour;
@@ -336,7 +336,7 @@ function renderBase() {
 
 // ---------- Formulaire ----------
 function opt(sel, v, l) { const o = el("option", null, l); o.value = v; sel.appendChild(o); }
-opt($("fConcept"), "miracle", S.concept.nom + " (recommandé)");
+opt($("fConcept"), "concept", S.concept.nom + " (recommandé)");
 opt($("fHook"), "all", "Les 4 variantes (A, B, C, D)");
 S.hooks.forEach(h => opt($("fHook"), h.id, "Hook " + h.id + " — " + h.type));
 S.cta.forEach(c => opt($("fCta"), c.id, "CTA " + c.id + " — " + c.texte));
@@ -359,7 +359,7 @@ function buildMasterPrompt(h) {
   const dur = +st.dur;
   const parts = segments(dur).map(sg => "Seconds " + sg.debut + "-" + sg.fin + ": " + sceneText(sg.i, h) + ".");
   let p = "Vertical 9:16 realistic social video, " + dur + " seconds. No on-screen text, no subtitles, no logos, no watermark. " + parts.join(" ");
-  if (h === "D") p += " In the first seconds the person says in French: \"Rédige une demande de congé.\"";
+  if (h === "D") p += " In the first seconds the person says in French: \"C'est quoi le Web3 ?\"";
   return p + " Warm natural light, handheld camera, fast cuts.";
 }
 function genCostText() {

@@ -1,98 +1,88 @@
 // =====================================================================
-// FICHE STRATÉGIE VIDÉO : « L'IA Pratique pour Tous » (Porto-Novo)
-// Source : brief-video-ia-pratique-pour-tous.md + tes réponses.
+// FICHE STRATÉGIE VIDÉO : « Web3 & Minage Academy » (formation en ligne)
+// Source : description publique de la page de la formation + tes règles.
 // Ce fichier est la SEULE source de la stratégie : le module vidéo
-// (et plus tard les posts) lisent ces valeurs. Ne contient AUCUNE clé.
+// (et les posts) lisent ces valeurs. Ne contient AUCUNE clé.
 // Style des textes : TUTOIEMENT (choix de Kouagou).
+// RÈGLE : on n'écrit que ce qui est connu de la formation. Aucun chiffre,
+// aucune date, aucun prix autre que « gratuit » n'est inventé.
 // =====================================================================
 
 const STRATEGIE = {
 
   // ---------- Le produit ----------
   produit: {
-    nom: "L'IA Pratique pour Tous",
-    description: "Formation présentielle d'initiation à l'intelligence artificielle pour débutants complets, directement sur téléphone.",
-    date: "samedi 31 octobre 2026",
-    dateISO: "2026-10-31",
-    horaire: "de 9h à 13h (4 heures de formation pratique)",
-    lieu: "ONG ADIL, Porto-Novo",          // RÈGLE : ne jamais ajouter d'adresse
-    prix: "15 000 FCFA",
-    places: 40,
-    fermetureInscriptions: "27 octobre 2026, ou dès que les 40 places sont prises",
+    nom: "Web3 & Minage Academy",
+    description: "Formation interactive en ligne, gratuite, pour grands débutants : comprendre le Web3, le fonctionnement réel du minage de Bitcoin, éviter les arnaques et rejoindre la communauté WhatsApp.",
+    lieu: "En ligne",
+    prix: "Gratuit",
     formateur: "Kouagou",
     inclus: [
-      "support de formation",
-      "guide de prompts",
-      "cahier d'exercices",
-      "certificat de participation",
-      "groupe WhatsApp et accompagnement de 30 jours (défis quotidiens, corrections, suivi)"
+      "formation interactive en ligne",
+      "explication du Web3 pour grands débutants",
+      "explication du fonctionnement réel du minage de Bitcoin",
+      "conseils pour reconnaître et éviter les arnaques",
+      "accès à la communauté WhatsApp"
     ]
   },
 
-  // ---------- Réservation ----------
+  // ---------- Accès ----------
   reservation: {
-    lienReservation: "https://kouagou-mangou.tinypages.co/lia-pour-tous",   // lien sur lequel on clique pour réserver
+    lienReservation: "https://web3-mining-academy.vercel.app",   // lien sur lequel on clique pour commencer
     // Règle : TOUS les posts et TOUTES les vidéos renvoient vers ce seul lien (dans la bio TikTok, dans les posts).
-    // Pas de numéro de téléphone, pas de « OUI + nom ». La page explique tout et donne envie de rejoindre le groupe.
+    // Pas de numéro de téléphone, pas de « OUI + nom ». Le lien sans paramètre utm (les posts ne viennent pas de SaaSPlace).
     parcours: [
-      "La personne voit la vidéo (TikTok : « clique sur le lien dans ma bio ») ou le post (avec le lien).",
-      "La page explique tout, puis son lien envoie la personne vers l'agent IA, qui l'ajoute au groupe WhatsApp « L'IA Pratique pour Tous — Porto-Novo ».",
-      "La réservation garde la place jusqu'au 27 octobre.",
-      "L'avance de 5 000 FCFA, envoyée avant le 27 octobre, confirme la place.",
-      "Le solde de 10 000 FCFA se règle sur place le 31 octobre à 9h, par Mobile Money au plus tard le jeudi 29 octobre, ou en paiement total à l'avance."
-    ],
-    avance: "5 000 FCFA",
-    remboursement: "L'avance est remboursée intégralement si la personne est empêchée."
+      "La personne voit la vidéo (« clique sur le lien dans ma bio ») ou le post (avec le lien).",
+      "La page de la formation s'ouvre : formation interactive et gratuite.",
+      "La personne peut ensuite rejoindre la communauté WhatsApp."
+    ]
   },
 
   // ---------- Public et message ----------
   public: {
-    principal: ["commerçants", "entrepreneurs", "artisans", "salariés et professionnels", "étudiants"],
-    secondaire: ["responsables d'associations", "enseignants", "personnes en reconversion", "retraités curieux du numérique"],
-    niveauDeConscience: "Connaît l'IA mais ne sait pas l'utiliser.",
-    ceQueOnVend: ["le gain de temps", "la simplicité", "les usages quotidiens", "la démonstration concrète"],
-    ceQueOnNeVendPas: "« Apprendre l'IA » en théorie"
+    principal: ["grands débutants", "personnes curieuses du Web3 et du Bitcoin", "personnes qui veulent reconnaître les arnaques crypto"],
+    secondaire: ["étudiants", "entrepreneurs", "personnes qui entendent parler de crypto sans comprendre"],
+    niveauDeConscience: "A entendu parler de Bitcoin, du minage ou du Web3, mais ne comprend pas vraiment et se méfie des arnaques.",
+    ceQueOnVend: ["la compréhension simple", "la protection contre les arnaques", "la gratuité", "la communauté"],
+    ceQueOnNeVendPas: "Des gains, des revenus ou des conseils d'investissement"
   },
 
   objections: [
-    { objection: "Je ne suis pas bon en informatique", reponse: "La formation est faite pour les débutants complets." },
-    { objection: "Je suis trop âgé", reponse: "Aucun prérequis, tout se fait pas à pas." },
-    { objection: "L'IA est compliquée", reponse: "On apprend avec des exemples concrets du quotidien." },
-    { objection: "Je n'ai qu'un téléphone", reponse: "Les exercices se font sur téléphone." },
-    { objection: "Est-ce vraiment utile pour moi ?", reponse: "Démonstrations adaptées au commerce, au travail, aux études." },
-    { objection: "15 000 FCFA, est-ce que ça vaut le coup ?", reponse: "4h de pratique + guide de prompts + cahier d'exercices + 30 jours d'accompagnement + certificat." },
-    { objection: "Et si je ne peux plus venir ?", reponse: "L'avance de 5 000 FCFA est remboursée intégralement." }
+    { objection: "Je n'y connais rien", reponse: "La formation est faite pour les grands débutants." },
+    { objection: "Est-ce que c'est payant ?", reponse: "La formation est gratuite." },
+    { objection: "Je me méfie des arnaques", reponse: "La formation t'apprend justement à les reconnaître." },
+    { objection: "C'est trop technique", reponse: "Le Web3 et le minage sont expliqués simplement, de façon interactive." }
   ],
 
   // ---------- Concept retenu ----------
   concept: {
-    nom: "Le Miracle du Téléphone",
-    angle: "Transformation immédiate",
-    emotion: "Émerveillement",
-    idee: "Une personne dicte une demande à l'IA. Quelques secondes plus tard : lettre prête, publication prête, idée commerciale prête.",
+    nom: "Comprendre avant de se faire piéger",
+    angle: "Protection par la compréhension",
+    emotion: "Curiosité et méfiance saine",
+    idee: "Une personne a entendu parler de minage et de Web3 sans rien comprendre. Une idée simple, expliquée en quelques secondes, puis la formation gratuite pour aller plus loin.",
     // Découpage de la vidéo de 20 secondes
     decoupage: [
       { nom: "Accroche", debut: 0,  fin: 3,  role: "Hook : arrêter le pouce" },
-      { nom: "Démonstration", debut: 3,  fin: 13, role: "Montrer l'IA qui répond sur un téléphone" },
-      { nom: "Présentation", debut: 13, fin: 18, role: "31 octobre, Porto-Novo, 40 places" },
+      { nom: "Explication", debut: 3,  fin: 13, role: "Une idée simple sur le Web3 ou le minage" },
+      { nom: "Présentation", debut: 13, fin: 18, role: "Web3 & Minage Academy, formation gratuite" },
       { nom: "Appel à l'action", debut: 18, fin: 20, role: "CTA" }
     ],
     dureeTotale: 20
   },
 
-  // ---------- Hooks à tester (texte du brief, passé au « tu ») ----------
+  // ---------- Hooks à tester ----------
   hooks: [
-    { id: "A", type: "Problème",      texte: "Tu passes encore une heure à rédiger un document ?" },
-    { id: "B", type: "Curiosité",     texte: "Ce que tu vas voir a été créé en 10 secondes sur un simple téléphone." },
-    { id: "C", type: "Résultat",      texte: "Une demande. Dix secondes. Travail terminé." },
-    { id: "D", type: "Démonstration", texte: "Une personne dit « Rédige une demande de congé. » Le texte apparaît instantanément." }
+    { id: "A", type: "Problème",    texte: "Tout le monde parle de minage de Bitcoin. Mais qui explique vraiment comment ça marche ?" },
+    { id: "B", type: "Curiosité",   texte: "Le minage de Bitcoin, expliqué simplement, sans jargon." },
+    { id: "C", type: "Protection",  texte: "Avant de confier ton argent à un projet crypto, apprends à repérer les arnaques." },
+    { id: "D", type: "Question",    texte: "C'est quoi le Web3 ? Réponse simple, pour débutants." }
   ],
 
-  // ---------- Appels à l'action à tester (texte du brief) ----------
+  // ---------- Appels à l'action à tester ----------
   cta: [
-    { id: "1", texte: "Clique sur le lien dans ma bio pour tout comprendre." },
-    { id: "2", texte: "Réserve ta place avant le 27 octobre : lien dans ma bio." },
-    { id: "3", texte: "40 places seulement. Samedi 31 octobre à Porto-Novo. Clique sur le lien dans ma bio." }
+    { id: "1", texte: "Clique sur le lien dans ma bio pour commencer la formation gratuite." },
+    { id: "2", texte: "Formation gratuite pour grands débutants : lien dans ma bio." },
+    { id: "3", texte: "Rejoins la communauté WhatsApp : clique sur le lien dans ma bio." }
   ],
 
   // ---------- Formats et plateformes ----------
@@ -107,11 +97,13 @@ const STRATEGIE = {
 
   // ---------- Règles impératives ----------
   regles: [
-    "Aucune promesse de gain d'argent.",
-    "Aucun faux témoignage, aucun faux avis.",
-    "Ne jamais inventer d'adresse : écrire seulement « ONG ADIL, Porto-Novo ».",
+    "Aucune promesse de gain d'argent, de rendement ou de rentabilité.",
+    "Aucun conseil d'investissement : on explique, on ne recommande aucune crypto ni aucun achat.",
+    "Aucune capture de gains, de solde de portefeuille ou de courbe de prix présentée comme une preuve de réussite.",
+    "Aucun faux témoignage, aucun faux avis, aucun chiffre inventé.",
+    "Ne rien annoncer sur la formation qui ne figure pas sur sa page (pas de date, de prix ni de nombre de places inventés).",
     "Ne pas citer Facebook ni Instagram à l'intérieur des vidéos.",
-    "Tout renvoie vers le lien de réservation (lien dans la bio pour les vidéos). Pas de numéro de téléphone, pas de « OUI + nom ».",
+    "Tout renvoie vers le lien de la formation (lien dans la bio pour les vidéos). Pas de numéro de téléphone, pas de « OUI + nom ».",
     "Ne cloner aucune autre personne et n'imiter aucune voix existante.",
     "Ne copier aucune vidéo, voix ou visuel d'un autre créateur.",
     "L'application génère seulement : elle ne publie rien, ne partage rien.",
@@ -122,7 +114,7 @@ const STRATEGIE = {
   // Mots que le module SIGNALE dans un script (il ne bloque pas, il prévient).
   controles: {
     motsInterdits: ["facebook", "instagram"],
-    promessesDeGain: ["gagner de l'argent", "gagnez de l'argent", "gagnez des millions", "revenu", "revenus", "devenir riche", "argent facile", "salaire", "millionnaire", "garanti"],
+    promessesDeGain: ["gagner de l'argent", "gagnez de l'argent", "gagnez des millions", "revenu", "revenus", "devenir riche", "argent facile", "salaire", "millionnaire", "garanti", "rentable", "rentabilité", "rendement", "profit", "passif", "liberté financière", "multiplier ton argent", "s'enrichir", "richesse"],
     ancienCTA: ["oui + ", "01 96 48 66 26", "0196486626", "+22901"],
     adresseSuspecte: ["rue ", "avenue", "boulevard", "quartier", "carrefour", "derrière", "à côté de", "près de", "face à"]
   },

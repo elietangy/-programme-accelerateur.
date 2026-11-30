@@ -103,7 +103,8 @@
       <input type="text" id="fName" placeholder="Ex : Mining Race">
       <label class="f">Type</label>
       <select id="fType">
-        <option value="formation">Formation / atelier</option>
+        <option value="formation">Formation / atelier (en présentiel)</option>
+        <option value="enligne">Formation en ligne</option>
         <option value="produit">Produit / application</option>
         <option value="service">Service</option>
         <option value="evenement">Événement</option>
@@ -149,79 +150,28 @@
 
 <script>
 const KEY = "mes-opportunites-v1";
-const SEED_V = 5;
 const SCENES = {
+  enligne: "avec une personne qui suit une formation en ligne, concentrée, sur son téléphone ou son ordinateur",
   formation: "dans une salle de formation conviviale où des participants apprennent avec leur téléphone",
   produit: "avec le produit mis en valeur, utilisé par une personne contente",
   service: "montrant le service en action et un client satisfait",
   evenement: "avec une foule joyeuse et une ambiance de fête",
   autre: "dans une scène positive, moderne et professionnelle"
 };
-const CTA_VERB = { formation: "Pour réserver ta place", evenement: "Pour réserver ta place", produit: "Pour l'essayer", service: "Pour en profiter", autre: "Pour en savoir plus" };
+const CTA_VERB = { enligne: "Pour commencer gratuitement", formation: "Pour réserver ta place", evenement: "Pour réserver ta place", produit: "Pour l'essayer", service: "Pour en profiter", autre: "Pour en savoir plus" };
 
-// ---------- Opportunité de départ (modifiable / supprimable) ----------
-function seedFormation() {
-  const OPEN = [
-    ["Accroche", "Tout le monde parle de l'intelligence artificielle.\nTrès peu savent vraiment s'en servir.\n\nEt toi ?\n\nLe 31 octobre à Porto-Novo, une matinée pratique pour t'y mettre, sur ton téléphone.", "Une personne béninoise souriante qui regarde son téléphone avec curiosité, avec des symboles lumineux d'intelligence artificielle qui flottent autour de l'écran."],
-    ["Problème", "Tu as déjà ouvert ChatGPT… et refermé l'onglet sans comprendre ?\n\nCe n'est pas ta faute : personne ne t'a montré comment faire.", "Une personne perplexe devant son téléphone avec des points d'interrogation au-dessus de la tête, puis une ampoule allumée qui apparaît à côté."],
-    ["Programme", "En 4 heures, sur ton téléphone :\n\n✅ comprendre l'IA avec des mots simples\n✅ écrire une bonne consigne\n✅ créer un post, une affiche, un CV\n\nEn vrai, pas en théorie.", "Une checklist de six étapes illustrée par six petites icônes : cerveau, clavier, affiche, téléphone, pièces de monnaie, bulle WhatsApp."],
-    ["Méthode", "Voir. Faire. Refaire.\n\n👀 Tu regardes la démo\n📱 Tu le fais sur ton téléphone\n🔁 Tu recommences, avec de l'aide", "Une salle de formation à Porto-Novo avec un grand écran de démonstration et des participants qui suivent sur leur téléphone, ambiance conviviale."],
-    ["Pour qui", "Commerçant, artisan, étudiant, salarié ?\n\nAucun niveau demandé : les débutants sont les bienvenus.", "Un groupe varié de personnes béninoises : commerçante, étudiant, artisan, salarié en chemise, qui sourient ensemble."],
-    ["Honnêteté", "Soyons clairs :\n\n❌ pas une formation en ligne\n❌ pas de promesse de revenu\n\n✅ une matinée pratique, en présentiel, pour savoir te servir de l'IA.", "Un grand panneau vert avec une coche, à côté d'un petit panneau rouge barré, sur un fond sobre et rassurant."],
-    ["Entrepreneurs", "Une publication, une affiche, un message client…\n\nL'IA peut t'aider à les préparer en quelques minutes. Je te montre comment.", "Une couturière béninoise dans son atelier qui montre fièrement sur son téléphone une belle affiche pour sa boutique."],
-    ["Étudiants", "Comprendre un cours, préparer un exposé, rédiger un CV propre : l'IA peut t'aider, si tu sais lui poser les bonnes questions.", "Un étudiant béninois avec des livres et un téléphone, concentré, avec un CV propre et professionnel qui s'affiche à l'écran."],
-    ["Salariés", "Courriers, résumés, idées… l'IA peut te faire gagner du temps chaque semaine.\n\nEncore faut-il savoir comment s'y prendre.", "Un employé de bureau détendu devant son ordinateur, avec une horloge et un symbole de temps gagné qui brille à côté."],
-    ["Prompt", "❌ « Fais-moi un post »\n✅ « Écris un post de 5 lignes pour ma boutique de vêtements à Porto-Novo, ton chaleureux »\n\nPlus c'est précis, meilleur est le résultat.", "Deux bulles de discussion côte à côte : une petite et vide à gauche, une grande et détaillée à droite, pour illustrer une consigne précise."],
-    ["Astuce", "Astuce : donne un rôle à l'IA.\n\n« Tu es un conseiller pour petits commerçants. Donne-moi 5 idées pour attirer des clients cette semaine. »", "Un robot sympathique portant une casquette de conseiller et des lunettes, qui discute avec un commerçant sur un marché béninois."],
-    ["Futur", "Dans dix ans, l'IA sera aussi normale que le téléphone portable.\n\nLa question : quand est-ce que tu commences ?", "Une ville béninoise futuriste mais chaleureuse au lever du soleil, avec des gens qui utilisent leur téléphone dans la rue."],
-    ["Concurrents", "Certains l'utilisent déjà pour gagner du temps.\n\nUne matinée suffit pour prendre de l'avance.", "Des coureurs sur une piste, avec un coureur qui démarre en avance grâce à une lumière d'énergie bleue sous ses pieds."],
-    ["Suivi", "Une formation d'un jour, ça s'oublie vite.\n\nAlors tu as 30 jours de suivi sur WhatsApp, avec un défi par jour. Tu ne repars pas seul.", "Un téléphone avec une conversation WhatsApp ouverte et un calendrier de 30 jours dont les cases se cochent une à une."],
-    ["Places", "⚠️ Seulement 40 places.\n\nQuand elles sont prises, c'est fini.", "Une salle de formation avec quarante chaises alignées, dont presque toutes sont déjà occupées, quelques-unes seulement restent libres."],
-    ["Question", "Qu'aimerais-tu que l'IA fasse pour toi ?\n\n✍️ écrire tes messages ?\n🎨 créer tes affiches ?\n🤖 répondre à tes clients ?\n\nDis-le en commentaire 👇", "Un grand point d'interrogation lumineux entouré de quatre icônes : plume, pinceau, caméra et robot."],
-    ["Démo", "Pendant la formation, on crée ensemble un CV, un post, une affiche…\n\nPuis c'est ton tour, sur ton téléphone.", "Un grand écran de démonstration qui affiche cinq créations : CV, post, affiche, vidéo et chatbot, devant un public attentif."],
-  ];
-  
-  // Inscriptions fermées, formation pas encore passée
-  const LATE = [
-    ["Inscriptions closes", "🔒 Les inscriptions pour « L'IA Pratique pour Tous » sont closes.\n\nMerci à tous ceux qui ont réservé ! Rendez-vous samedi 31 octobre, de 9h à 13h, à Porto-Novo.", "Une porte qui se ferme doucement sur une salle pleine et lumineuse, avec un grand cadenas doré et une atmosphère de réussite."],
-    ["Préparation", "Participants du 31 octobre :\n\n📱 viens avec ton téléphone chargé\n📶 prévois de la connexion\n⏰ arrive un peu avant 9h", "Un sac à dos ouvert avec un téléphone en charge, un cahier, un stylo et une montre posés sur une table, vus de dessus."],
-    ["Rappel", "Rappel pour nos participants :\n\n📍 ONG ADIL, Porto-Novo\n🗓️ Samedi 31 octobre, 9h–13h\n\nPense à ce que tu veux que l'IA fasse pour toi.", "Un calendrier avec la date du 31 entourée en rouge, à côté d'un repère de carte et d'un téléphone."],
-  ];
-  
-  // Jour J
-  const DAYOF = [
-    ["Jour J", "C'est AUJOURD'HUI ! 🎉\n\n« L'IA Pratique pour Tous »\n⏰ 9h – 13h · 📍 ONG ADIL, Porto-Novo\n\nViens avec ton téléphone chargé !", "Des participants souriants qui arrivent devant une salle de formation le matin, avec le soleil qui se lève et une ambiance de fête."],
-    ["Jour J", "Dans quelques heures, tu sauras écrire une consigne pour l'IA et créer un post ou une affiche.\n\nOn commence à 9h précises 😉", "Une horloge qui indique 9h avec des rayons de lumière, entourée de petites icônes d'IA, de créativité et de téléphone."],
-    ["Jour J", "La formation est en cours à Porto-Novo ! 🔥\n\nMerci aux participants pour leur énergie.", "Une salle pleine de participants concentrés et heureux, qui utilisent leur téléphone pendant que le formateur montre l'écran."],
-  ];
-  
-  // Après la formation
-  const AFTER = [
-    ["Merci", "Merci à tous les participants de « L'IA Pratique pour Tous » ! 🙏\n\nTu as vu, fait et refait. Le plus important commence maintenant : pratiquer chaque jour.", "Un groupe de participants joyeux qui lèvent leurs certificats ensemble dans une salle, ambiance de célébration."],
-    ["Suivi", "Participants : tes 30 jours de défis ont commencé sur WhatsApp.\n\n1 défi par jour, 10 minutes. Ne lâche rien !", "Un téléphone qui affiche un défi du jour avec une flamme de motivation et un calendrier de 30 jours."],
-    ["Rappel", "L'IA, c'est comme un muscle : plus on l'utilise, plus on devient bon.\n\nAujourd'hui, essaie-la sur une tâche réelle de ta journée.", "Un bras musclé stylisé fait de circuits lumineux, à côté d'un téléphone, pour symboliser l'entraînement quotidien."],
-  ];
-  
-  // Posts spéciaux pour des jours précis, indexés par « jours restants » (remplacent le 1er post du jour)
-  const SPECIAL = {
-    30: ["Lancement", "🚀 NOUVEAU : « L'IA Pratique pour Tous »\n\nUne matinée pratique à Porto-Novo, samedi 31 octobre, pour apprendre à utiliser l'IA sur ton téléphone.\n\nPlaces limitées à 40.", "Une fusée stylisée qui décolle d'un téléphone, avec des symboles d'intelligence artificielle et des confettis, couleurs vives, ambiance de lancement."],
-    14: ["J-14", "Plus que 2 semaines.\n\nUne matinée, des exemples concrets, 30 jours de suivi. Viens essayer.", "Un sablier avec du sable bleu qui s'écoule et un calendrier à l'arrière-plan, ambiance d'urgence douce."],
-    7: ["J-7", "⏳ Dans une semaine, tu sauras utiliser l'IA.\n\nLes places sont limitées à 40.", "Un calendrier dont il ne reste que sept cases, avec une flèche brillante qui pointe vers la date finale."],
-    5: ["J-5", "Plus que quelques jours pour t'inscrire.\n\nLes inscriptions ferment le 27 octobre, ou dès que les 40 places sont prises.", "Une main qui tend un ticket d'entrée doré devant un compte à rebours lumineux, dynamique et énergique."],
-    4: ["Dernier jour", "🔔 DERNIER JOUR pour t'inscrire !\n\nAprès aujourd'hui, ce sera trop tard pour le 31 octobre.", "Une cloche d'alerte dorée qui sonne, avec une horloge en arrière-plan qui approche de minuit, ambiance d'urgence."],
-  };
-  return {
-    id: "seed-formation", v: 5, name: "L'IA Pratique pour Tous", type: "formation",
-    description: "Une matinée pratique pour apprendre à utiliser l'intelligence artificielle, sans jargon.\n- Comprendre l'IA avec des mots simples\n- Écrire une bonne consigne (prompt)\n- Créer un CV, un post, une affiche, une vidéo courte, un chatbot\n- 30 jours d'accompagnement sur WhatsApp",
-    date: "2026-10-31", close: "2026-10-27", lieu: "Porto-Novo, salle de l'ONG ADIL",
-    prix: "15 000 FCFA", contact: "https://kouagou-mangou.tinypages.co/lia-pour-tous", organisateur: "NEXTERA",
-    public: "entrepreneurs, commerçants, étudiants, salariés, artisans", ambiance: "bleu et orange, ambiance africaine / Bénin",
-    tags: "#IA #IntelligenceArtificielle #IAgénérative #PortoNovo #Bénin #Formation",
-    info: "📍 Samedi 31 octobre, 9h–13h · ONG ADIL, Porto-Novo · 40 places",
-    cta: "👉 Clique sur le lien pour tout comprendre et rejoindre le groupe WhatsApp : https://kouagou-mangou.tinypages.co/lia-pour-tous",
-    ctaBio: "👉 Clique sur le lien dans ma bio pour tout comprendre et rejoindre le groupe WhatsApp.",
-    pools: { open: OPEN, late: LATE, dayof: DAYOF, after: AFTER, special: SPECIAL }
-  };
+// ---------- Opportunité ajoutée : Web3 & Minage Academy ----------
+// Les textes viennent uniquement de la description publique de la page (formation gratuite, grands débutants, Web3, minage réel, arnaques, WhatsApp).
+function seedWeb3() {
+  return makeOpp({
+    name: "Web3 & Minage Academy", type: "enligne",
+    description: "Une formation interactive et gratuite pour les grands débutants qui veulent comprendre le Web3 et le Bitcoin.\n- Comprendre le Web3 avec des mots simples\n- Découvrir comment fonctionne réellement le minage de Bitcoin\n- Apprendre à reconnaître et éviter les arnaques\n- Rejoindre la communauté WhatsApp\n- 100 % gratuite, aucune promesse de gains",
+    date: "", close: "", lieu: "En ligne", prix: "Gratuit", organisateur: "",
+    contact: "https://web3-mining-academy.vercel.app",
+    public: "grands débutants curieux du Web3 et du Bitcoin",
+    ambiance: "bleu nuit et doré, style moderne et rassurant",
+    tags: "#Web3 #Bitcoin #Minage #Crypto #Formation #Débutants"
+  }, { id: "seed-web3" });
 }
 
 // ---------- Stockage ----------
@@ -231,13 +181,17 @@ function load() {
   try {
     const r = JSON.parse(localStorage.getItem(KEY));
     if (r && Array.isArray(r.opps)) {
-      // met à jour l'opportunité de départ si elle n'a jamais été modifiée
-      const i = r.opps.findIndex(o => o.id === "seed-formation" && !o.edited && (o.v || 1) < SEED_V);
-      if (i >= 0) r.opps[i] = seedFormation();
+      // l'événement du 31 octobre est retiré (sauf si tu l'avais modifié toi-même : supprime-le alors avec 🗑️)
+      r.opps = r.opps.filter(o => !(o.id === "seed-formation" && !o.edited));
+      r.seeded = r.seeded || [];
+      if (!r.seeded.includes("seed-web3")) {
+        r.seeded.push("seed-web3");
+        if (!r.opps.some(o => o.id === "seed-web3")) r.opps.push(seedWeb3());
+      }
       return r;
     }
   } catch (e) {}
-  return { opps: [seedFormation()], current: "seed-formation" };
+  return { opps: [seedWeb3()], current: "seed-web3", seeded: ["seed-web3"] };
 }
 function save() {
   try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) { $("storeWarn").hidden = false; }
@@ -333,7 +287,9 @@ function makeOpp(f, old) {
 }
 
 // ---------- Moteur d'affichage ----------
-const pick = (pool, day, i) => pool[(day * 3 + i) % pool.length];
+// Rotation sans répétition : on décale d'un cran à chaque tour complet du lot,
+// sinon un lot dont la taille est un multiple de 3 ressortait toujours identique.
+const pick = (pool, day, i) => { const k = day * 3 + i, n = pool.length; return pool[(k + Math.floor(k / n)) % n]; };
 const closeLeft = o => o.close ? dnumISO(o.date) - dnumISO(o.close) : 1;
 
 function postsFor(o, left, day) {
@@ -354,7 +310,7 @@ const isVideo = f => f === "tiktok" || f === "reel";
 const EMO = /[\p{Extended_Pictographic}️‍]/gu;
 const strip = t => t.replace(/[0-9]️?⃣/g, "").replace(EMO, "").replace(/^[\s•\-*]+/, "").replace(/\s+/g, " ").trim();
 const short = (t, n) => t.length <= n ? t : t.slice(0, n).replace(/\s+\S*$/, "") + "…";
-const paras = p => p[1].split(/\n\s*\n/).map(x => x.trim()).filter(Boolean);
+const paras = p => { const r = String(p[1] || "").split(/\n\s*\n/).map(x => x.trim()).filter(Boolean); return r.length ? r : [" "]; };
 
 function opts(o, left, open) {
   return {
@@ -430,8 +386,10 @@ async function copy(text, btn, label) {
     const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta);
     ta.select(); document.execCommand("copy"); ta.remove();
   }
-  const old = btn.textContent; btn.textContent = "✅ " + label; btn.classList.add("done");
-  setTimeout(() => { btn.textContent = old; btn.classList.remove("done"); }, 1500);
+  if (!btn.dataset.label) btn.dataset.label = btn.textContent;
+  btn.textContent = "✅ " + label; btn.classList.add("done");
+  clearTimeout(btn._t);
+  btn._t = setTimeout(() => { btn.textContent = btn.dataset.label; btn.classList.remove("done"); }, 1500);
 }
 
 const cur = () => store.opps.find(o => o.id === store.current) || store.opps[0] || null;
@@ -441,7 +399,7 @@ function renderChips() {
   const c = cur();
   store.opps.forEach(o => {
     const b = document.createElement("button");
-    b.className = "chip" + (c && o.id === c.id ? " active" : ""); b.textContent = o.name;
+    b.className = "chip" + (c && o.id === c.id ? " active" : ""); b.textContent = o.name; b.setAttribute("aria-pressed", !!(c && o.id === c.id));
     b.onclick = () => { store.current = o.id; offset = 0; save(); showView("main"); render(); };
     box.appendChild(b);
   });
@@ -453,7 +411,7 @@ function renderTabs() {
   const box = $("tabs"); box.innerHTML = "";
   Object.keys(FMTS).forEach(k => {
     const b = document.createElement("button");
-    b.className = "tab" + ((store.fmt || "facebook") === k ? " active" : ""); b.textContent = FMTS[k];
+    b.className = "tab" + ((store.fmt || "facebook") === k ? " active" : ""); b.textContent = FMTS[k]; b.setAttribute("aria-pressed", (store.fmt || "facebook") === k);
     b.onclick = () => { store.fmt = k; save(); render(); };
     box.appendChild(b);
   });
@@ -515,8 +473,10 @@ $("formSave").onclick = () => {
   const f = {}; F.forEach(k => f[FK[k]] = $("f" + k).value.trim());
   if (!f.name || !f.description) { alert("Le nom et la description sont obligatoires."); return; }
   const old = editId ? store.opps.find(x => x.id === editId) : null;
-  if (old && old.id === "seed-formation" && !confirm("Les posts de cette opportunité vont être régénérés automatiquement à partir de la description. Continuer ?")) return;
+  if (old && old.aiPosts && !confirm("Les posts améliorés avec l'IA seront remplacés par des posts générés automatiquement. Continuer ?")) return;
+  if (f.date && f.close && f.close > f.date) { alert("La fin des inscriptions doit être avant la date de l'événement."); return; }
   const o = makeOpp(f, old);
+  delete o.aiPosts;
   if (old) store.opps[store.opps.indexOf(old)] = o; else store.opps.push(o);
   store.current = o.id; offset = 0; save(); showView("main"); render();
 };
@@ -540,7 +500,7 @@ function aiPrompt(o) {
   if (o.lieu) L.push("Lieu : " + o.lieu + ".");
   if (o.prix) L.push("Prix : " + o.prix + ".");
   if (o.date) L.push("Date : " + fmtDate(o.date) + ".");
-  L.push("Chaque post doit avoir un angle différent (accroche, bénéfice, objection, question, rappel, point fort...), faire 3 à 8 lignes, avec quelques emojis, et ne contenir aucune promesse de gains garantis ni d'information inventée.",
+  L.push("Chaque post doit avoir un angle différent (accroche, bénéfice, objection, question, rappel, point fort...), faire 3 à 8 lignes, avec quelques emojis, et ne contenir aucune promesse de gains garantis, aucun témoignage ni chiffre inventé, aucune information absente de la description.",
     "Pour chaque post, ajoute un prompt (en français) pour générer une image carrée qui l'accompagne, sans aucun texte dans l'image.",
     'Réponds UNIQUEMENT avec un tableau JSON valide, sans autre texte : [{"theme":"...","texte":"...","image":"..."}, ...]');
   return L.join("\n");
@@ -552,9 +512,9 @@ $("aiUse").onclick = () => {
   try {
     const raw = $("aiIn").value.replace(/```(?:json)?/g, "").trim();
     const arr = JSON.parse(raw.slice(raw.indexOf("["), raw.lastIndexOf("]") + 1));
-    const posts = arr.filter(x => x && x.texte).map(x => [String(x.theme || "Post"), String(x.texte), String(x.image || o.name)]);
+    const posts = arr.filter(x => x && String(x.texte || "").trim()).map(x => [String(x.theme || "Post"), String(x.texte), String(x.image || o.name)]);
     if (posts.length < 3) throw new Error("trop peu de posts");
-    o.pools.open = posts; save(); $("aiIn").value = ""; $("aiBox").hidden = true; render();
+    o.pools.open = posts; o.aiPosts = true; save(); $("aiIn").value = ""; $("aiBox").hidden = true; render();
     alert(posts.length + " posts importés !");
   } catch (e) { alert("Je n'ai pas pu lire la réponse. Vérifie que tu as copié tout le tableau JSON, de « [ » jusqu'à « ] »."); }
 };
@@ -565,8 +525,15 @@ $("imp").onclick = () => {
   try {
     const r = JSON.parse($("bk").value);
     if (!r || !Array.isArray(r.opps)) throw 0;
-    r.opps.forEach(o => { if (!store.opps.some(x => x.id === o.id)) store.opps.push(o); });
-    store.current = store.opps[0] ? store.opps[0].id : null; save(); render(); alert("Import terminé.");
+    let add = 0, upd = 0;
+    r.opps.forEach(o => {
+      if (!o || !o.id || !o.name || !o.pools) return;
+      const i = store.opps.findIndex(x => x.id === o.id);
+      if (i < 0) { store.opps.push(o); add++; } else { store.opps[i] = o; upd++; }
+    });
+    if (r.fmt && FMTS[r.fmt]) store.fmt = r.fmt;
+    if (!cur()) store.current = store.opps[0] ? store.opps[0].id : null;
+    save(); render(); alert("Import terminé : " + add + " ajoutée(s), " + upd + " mise(s) à jour.");
   } catch (e) { alert("Données invalides. Colle ici le texte exporté depuis l'autre appareil."); }
 };
 
